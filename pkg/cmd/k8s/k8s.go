@@ -44,19 +44,11 @@ func (c *Cmd) Run(ctx context.Context) error {
 		for _, key := range slices.Sorted(maps.Keys(s.Data)) {
 			raw := string(s.Data[key])
 
-			if c.Key != "" && !matches(key, c.Key) {
-				continue
-			}
-			if c.Value != "" && !strings.Contains(raw, c.Value) {
+			if !c.MatchKey(key) || !c.MatchValue(raw) {
 				continue
 			}
 
-			value := "********"
-			if c.Reveal {
-				value = raw
-			}
-
-			rows = append(rows, []string{s.Namespace, s.Name, key, value})
+			rows = append(rows, []string{s.Namespace, s.Name, key, c.DisplayValue(raw)})
 		}
 	}
 
@@ -71,10 +63,4 @@ func (c *Cmd) Run(ctx context.Context) error {
 		fmt.Fprintln(w, strings.Join(r, "\t"))
 	}
 	return w.Flush()
-}
-
-// matches reports whether the key contains the search term,
-// or the search term contains the key (e.g. "aaDB_PASS" finds "DB_PASS").
-func matches(key, term string) bool {
-	return strings.Contains(key, term) || strings.Contains(term, key)
 }

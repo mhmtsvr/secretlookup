@@ -1,0 +1,24 @@
+version: 2.1
+
+orbs:
+  go: circleci/go@4.0.0
+
+jobs:
+  test:
+    docker:
+      - image: cimg/go:1.27
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - go/with-cache:
+          mod: true
+          steps:
+            - run: go mod download
+            - run: gotestsum --junitfile test-reports/junit.xml ./...
+      - store_test_results:
+          path: test-reports
+
+workflows:
+  main-workflow:
+    jobs:
+      - test

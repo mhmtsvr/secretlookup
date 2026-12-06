@@ -13,7 +13,7 @@ import (
 	"sync"
 	"text/tabwriter"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 
 	vaultclient "github.com/mhmtsvr/secretlookup/pkg/client/vault"
 	"github.com/mhmtsvr/secretlookup/pkg/cmd/common"

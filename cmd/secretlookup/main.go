@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 
+	"charm.land/log/v2"
 	"github.com/alecthomas/kong"
-	"github.com/charmbracelet/log"
 )
 
 func main() {

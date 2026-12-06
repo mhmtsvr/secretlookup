@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/alecthomas/kong v1.17.0
-	github.com/charmbracelet/log v1.0.0
+	github.com/charmbracelet/log/v2 v2.0.1
 	github.com/hashicorp/vault/api v1.23.0
 	gotest.tools/v3 v3.5.2
 	k8s.io/api v0.37.2
